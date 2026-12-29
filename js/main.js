@@ -25,7 +25,7 @@ if(!TINH){document.documentElement.classList.add('hd');
 const vt=$('.the-vung'),the=$('.the');let r=0,m;vt.addEventListener('pointermove',e=>{if(e.pointerType==='touch')return;m=e;r||(r=requestAnimationFrame(()=>{r=0;const b=vt.getBoundingClientRect(),x=(m.clientX-b.left)/b.width-.5,y=(m.clientY-b.top)/b.height-.5;the.style.setProperty('--ry',x*9+'deg');the.style.setProperty('--rx',-y*7+'deg');the.style.setProperty('--gx',(1-(x+.5))*140-20+'%')}))},{passive:true});vt.addEventListener('pointerleave',()=>{the.style.removeProperty('--ry');the.style.removeProperty('--rx');the.style.removeProperty('--gx')});
 /* cuộn tới thì giấy được ghim lên */
 const io=new IntersectionObserver(L=>L.forEach(({isIntersecting,target:e})=>{if(!isIntersecting)return;io.unobserve(e);e.classList.remove('cho');e.classList.add(e.matches('.the')?'cap-vao':'ghim-vao');if(e===the)$('.bong-the').classList.add('bong-chay');e.addEventListener('animationend',x=>{if(x.target===e)e.classList.remove('ghim-vao','cap-vao')})}),{rootMargin:'0px 0px -8%'});
-$$('.the,.trai>div,.day .pol,.hinh>*,.ghi-chu>*').forEach(e=>{e.style.setProperty('--tt',[...e.parentElement.children].indexOf(e));if(e.getBoundingClientRect().top>innerHeight*.9){e.classList.add('cho');io.observe(e)}});
+$$('.the,.trai>div,.day .pol,.hinh>*,.ghi-chu>*,.thu').forEach(e=>{e.style.setProperty('--tt',[...e.parentElement.children].indexOf(e));if(e.getBoundingClientRect().top>innerHeight*.9){e.classList.add('cho');io.observe(e)}});
 /* đồ vật rơi xuống bảng sau khi tờ giấy bị xé */
 $$('.vat,.nut-ghi').forEach((v,i)=>v.animate([{scale:1.9,opacity:0},{scale:.94,opacity:1,offset:.7},{scale:1}],{duration:480,delay:1250+i*90,easing:'ease-out',fill:'backwards'}));
 }
