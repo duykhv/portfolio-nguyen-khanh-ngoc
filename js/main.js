@@ -1,4 +1,6 @@
-const $=(s,c=document)=>c.querySelector(s),$$=(s,c=document)=>[...c.querySelectorAll(s)],TINH=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const $=(s,c=document)=>c.querySelector(s),$$=(s,c=document)=>[...c.querySelectorAll(s)],GIAM=matchMedia('(prefers-reduced-motion:reduce)').matches,TINH=GIAM&&!document.documentElement.classList.contains('bat');
+/* máy đang tắt hiệu ứng thì trang đứng yên, có nút để người xem tự bật hoặc tắt lại */
+if(GIAM){document.body.insertAdjacentHTML('beforeend',`<button type="button" id="bat">${TINH?'Bật hiệu ứng':'Tắt hiệu ứng'}</button>`);$('#bat').onclick=()=>{try{localStorage.setItem('hieu-ung',TINH?'1':'0')}catch{}const u=new URL(location);TINH?u.searchParams.set('hieuung','1'):u.searchParams.delete('hieuung');u.hash='';location.replace(u)};if(!TINH)setTimeout(()=>$('#bat').remove(),6000)}
 /* ---- cửa sổ đọc báo cáo ---- */
 const doc=$('#doc'),TR=$('.trang',doc),so=$('#so');let xem;
 /* báo cáo là ảnh từng trang, cuộn tới đâu tải tới đó */
