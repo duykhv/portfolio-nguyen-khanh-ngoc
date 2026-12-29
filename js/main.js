@@ -28,4 +28,11 @@ const io=new IntersectionObserver(L=>L.forEach(({isIntersecting,target:e})=>{if(
 $$('.the,.trai>div,.day .pol,.hinh>*,.ghi-chu>*,.thu').forEach(e=>{e.style.setProperty('--tt',[...e.parentElement.children].indexOf(e));if(e.getBoundingClientRect().top>innerHeight*.9){e.classList.add('cho');io.observe(e)}});
 /* đồ vật rơi xuống bảng sau khi tờ giấy bị xé */
 $$('.vat,.nut-ghi').forEach((v,i)=>v.animate([{scale:1.9,opacity:0},{scale:.94,opacity:1,offset:.7},{scale:1}],{duration:480,delay:1250+i*90,easing:'ease-out',fill:'backwards'}));
+/* phần cảm ơn: socola chảy xuống khi cuộn tới, vụn rơi chỉ chạy lúc đang xem */
+const co=$('#cam-on');if(co.getBoundingClientRect().top>innerHeight*.9)co.classList.add('cho-chay');
+new IntersectionObserver(([x])=>co.classList.toggle('dang-xem',x.isIntersecting)).observe(co);
+const ic=new IntersectionObserver(([x])=>{if(x.isIntersecting){ic.disconnect();co.classList.remove('cho-chay');co.classList.add('da-chay')}},{rootMargin:'0px 0px -22%'});ic.observe($('.so-co-la'));
+/* bấm vào kem, bánh, socola thì vụn bắn ra */
+const MAU=['#4a2818','#7a4a30','#fffaf0','#2f9470'];
+$$('.qua').forEach(q=>q.addEventListener('click',()=>{if($$('.vun-no').length>50)return;const a=co.getBoundingClientRect(),b=q.getBoundingClientRect();for(let i=0;i<16;i++){const v=document.createElement('i'),g=Math.random()*6.28,d=70+Math.random()*110;v.className='vun-no';v.style.cssText=`left:${b.left-a.left+b.width/2}px;top:${b.top-a.top+b.height*.35}px;background:${MAU[i%4]}`;co.append(v);v.animate([{transform:'none'},{transform:`translate(${Math.cos(g)*d}px,${Math.sin(g)*d-60}px) rotate(200deg)`,offset:.45,easing:'ease-in'},{transform:`translate(${Math.cos(g)*d*1.25}px,${Math.sin(g)*d+150}px) rotate(420deg)`,opacity:0}],{duration:1100+Math.random()*400,easing:'ease-out'}).onfinish=()=>v.remove()}}));
 }
